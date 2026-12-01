@@ -1,21 +1,29 @@
 # SAVNO Raccolta Rifiuti
 
 [![GitHub Release](https://img.shields.io/github/v/release/robertoamd90/savno-integration?style=flat-square)](https://github.com/robertoamd90/savno-integration/releases)
-[![HACS validation](https://img.shields.io/github/actions/workflow/status/robertoamd90/savno-integration/validate.yml?label=HACS&style=flat-square)](https://github.com/robertoamd90/savno-integration/actions/workflows/validate.yml)
+[![Marketplace validation](https://img.shields.io/github/actions/workflow/status/robertoamd90/savno-integration/validate.yml?label=Validation&style=flat-square)](https://github.com/robertoamd90/savno-integration/actions/workflows/validate.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg?style=flat-square)](LICENSE)
 
 Integrazione custom per Home Assistant che espone il calendario della raccolta porta a porta SAVNO, i prossimi ritiri e una card dashboard dedicata.
 
 > Questo progetto non è affiliato né approvato da SAV.NO. S.p.A. I nomi e i marchi appartengono ai rispettivi proprietari.
 
-## Installazione con HACS
+## Installazione con Home Assistant Marketplace / HACS
 
 [![Apri il repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=robertoamd90&repository=savno-integration&category=integration)
+
+Finché l'integrazione non è presente nel catalogo predefinito, aggiungila come repository personalizzato nel Marketplace o in HACS.
 
 1. Apri il link qui sopra oppure, in HACS, vai su **Integrazioni → Repository personalizzati**.
 2. Aggiungi `https://github.com/robertoamd90/savno-integration` come categoria **Integrazione**.
 3. Cerca **SAVNO Raccolta Rifiuti** e installala.
 4. Riavvia Home Assistant.
+
+## Versioni stabili e beta
+
+Per l'uso quotidiano è consigliata l'ultima release stabile. Le eventuali versioni sperimentali vengono pubblicate come pre-release GitHub nello [stesso repository](https://github.com/robertoamd90/savno-integration/releases), ad esempio `0.6.0-beta.1`. Per provarle, abilita le pre-release o seleziona la versione desiderata nel Marketplace/HACS e riavvia Home Assistant dopo l'installazione.
+
+Prima di provare una beta, esegui un backup di Home Assistant. Per tornare alla versione stabile, disabilita le pre-release e seleziona l'ultima versione stabile compatibile. Potrebbe essere necessario ripristinare il backup se la beta ha modificato i dati salvati.
 
 ## Installazione manuale
 
