@@ -1,0 +1,41 @@
+name: Publish SAVNO v0.5.8
+on:
+  push:
+    branches:
+      - release/v0.5.8
+    paths:
+      - .github/workflows/publish-v0.5.8.yml
+
+permissions:
+  contents: write
+  actions: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TARGET_SHA: 2e79f06248e6e5ce17fd0503d4868db9ee2c813f
+    steps:
+      - name: Confirm production validation
+        run: |
+          set -euo pipefail
+          gh run watch 46749136164 --exit-status --interval 5
+          test "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" = "$TARGET_SHA"
+          test "$(gh api "repos/$GH_REPO/contents/custom_components/savno_rifiuti/manifest.json?ref=$TARGET_SHA" --jq .content | base64 -d | jq -r .version)" = "0.5.8"
+      - name: Publish stable release
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/savno-release-notes.md" <<'NOTES'
+          ## Preparazione al Marketplace di Home Assistant
+
+          - Aggiornata la documentazione per installare SAVNO tramite Home Assistant Marketplace o HACS e provare le pre-release pubblicate in questo repository.
+          - Eseguite le validazioni HACS e Hassfest per la candidatura al catalogo, con tutti i controlli abilitati.
+          - Aggiornata la versione dell’integrazione a 0.5.8.
+
+          [Confronto completo con v0.5.7](https://github.com/robertoamd90/savno-integration/compare/v0.5.7...v0.5.8)
+          NOTES
+          gh release create v0.5.8 --target "$TARGET_SHA" --title "v0.5.8 - Home Assistant Marketplace" --latest --notes-file "$RUNNER_TEMP/savno-release-notes.md"
+          gh release view v0.5.8 --json tagName,url,isDraft,isPrerelease,targetCommitish
