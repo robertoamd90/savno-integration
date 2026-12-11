@@ -241,11 +241,12 @@ class SavnoProssimiRitiriCardEditor extends HTMLElement {
   _render() {
     if (!this.shadowRoot || !this._config) return;
     const entities = this._entities();
+    const esc = (value) => SavnoProssimiRitiriCard.prototype._escape(value);
     const options = entities.map((entityId) => {
       const state = this._hass.states[entityId];
       const comune = state.attributes.comune || entityId;
       const selected = this._config.entity === entityId ? " selected" : "";
-      return `<option value="${entityId}"${selected}>${comune} — ${entityId}</option>`;
+      return `<option value="${esc(entityId)}"${selected}>${esc(comune)} — ${esc(entityId)}</option>`;
     }).join("");
 
     this.shadowRoot.innerHTML = `
@@ -265,7 +266,7 @@ class SavnoProssimiRitiriCardEditor extends HTMLElement {
       </div>
       <div class="field">
         <label for="title">Titolo</label>
-        <input id="title" value="${String(this._config.title || "Prossimi ritiri").replaceAll('"','&quot;')}">
+        <input id="title" value="${esc(this._config.title || "Prossimi ritiri")}">
       </div>`;
 
     this.shadowRoot.querySelector("#entity").addEventListener("change", () => this._changed());
