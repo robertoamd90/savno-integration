@@ -8,27 +8,37 @@ Integrazione custom per Home Assistant che espone il calendario della raccolta p
 
 > Questo progetto non è affiliato né approvato da SAV.NO. S.p.A. I nomi e i marchi appartengono ai rispettivi proprietari.
 
-## Installazione con Home Assistant Marketplace / HACS
+<!-- ha-marketplace:exclude-start -->
+## Installazione
 
-[![Apri il repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=robertoamd90&repository=savno-integration&category=integration)
+[![Apri il repository nel Marketplace di Home Assistant](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=robertoamd90&repository=savno-integration&category=integration)
 
-Finché l'integrazione non è presente nel catalogo predefinito, aggiungila come repository personalizzato nel Marketplace o in HACS.
+L'integrazione è nel catalogo predefinito del Marketplace di Home Assistant: non serve aggiungere un repository personalizzato.
 
-1. Apri il link qui sopra oppure, in HACS, vai su **Integrazioni → Repository personalizzati**.
-2. Aggiungi `https://github.com/robertoamd90/savno-integration` come categoria **Integrazione**.
-3. Cerca **SAVNO Raccolta Rifiuti** e installala.
-4. Riavvia Home Assistant.
+### Home Assistant 2026.11 e versioni successive
+
+1. Apri il link qui sopra oppure vai in **Impostazioni → Marketplace** e cerca **SAVNO Raccolta Rifiuti**.
+2. Installa l'integrazione.
+3. Se Home Assistant lo richiede, riavvialo.
+
+### Versioni precedenti, con HACS
+
+1. Apri il link qui sopra oppure cerca **SAVNO Raccolta Rifiuti** in HACS.
+2. Scarica l'integrazione.
+3. Riavvia Home Assistant.
+
+### Installazione manuale
+
+1. Copia `custom_components/savno_rifiuti` nella directory `custom_components` della configurazione di Home Assistant.
+2. Riavvia Home Assistant.
+
+<!-- ha-marketplace:exclude-end -->
 
 ## Versioni stabili e beta
 
 Per l'uso quotidiano è consigliata l'ultima release stabile. Le eventuali versioni sperimentali vengono pubblicate come pre-release GitHub nello [stesso repository](https://github.com/robertoamd90/savno-integration/releases), ad esempio `0.6.0-beta.1`. Per provarle, abilita le pre-release o seleziona la versione desiderata nel Marketplace/HACS e riavvia Home Assistant dopo l'installazione.
 
 Prima di provare una beta, esegui un backup di Home Assistant. Per tornare alla versione stabile, disabilita le pre-release e seleziona l'ultima versione stabile compatibile. Potrebbe essere necessario ripristinare il backup se la beta ha modificato i dati salvati.
-
-## Installazione manuale
-
-1. Copia `custom_components/savno_rifiuti` nella directory `custom_components` della configurazione di Home Assistant.
-2. Riavvia Home Assistant.
 
 ## Configurazione
 
